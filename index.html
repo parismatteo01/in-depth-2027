@@ -163,6 +163,21 @@
   .ig-text:last-child{margin-bottom:0;}
   .ig a{color:var(--accent-ink);}
 
+  .photo{margin:0;}
+  .photo img{display:block; width:100%; height:auto; border-radius:var(--radius);}
+  .photo figcaption{font-size:.85rem; line-height:1.5; color:var(--ink-soft); margin-top:8px;}
+  .photo figcaption a{color:inherit;}
+  .room-photos{display:grid; gap:24px; margin:22px 0;}
+  .links{display:flex; flex-wrap:wrap; gap:12px;}
+  .ig .links .btn-primary{color:#fff;}
+  .ig .links .btn-outline:hover{color:#fff;}
+  .places{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; margin-top:28px;}
+  .places img{aspect-ratio:3/2; object-fit:cover;}
+  .places h4{font-size:1.15rem; font-weight:500; margin:16px 0 6px;}
+  .places .links{gap:6px 20px;}
+  .places .links a{color:var(--accent-ink);}
+  @media (max-width:640px){ .places{grid-template-columns:1fr;} }
+
   .ticks{list-style:none; margin:0; padding:0; display:grid; gap:12px;}
   .ticks li{position:relative; padding-left:26px; color:var(--ink-soft); line-height:1.6;}
   .ticks li::before{content:""; position:absolute; left:0; top:.55em; width:9px; height:9px; border-radius:50%; background:var(--accent);}
@@ -440,6 +455,24 @@
       <div><div class="phase-k">Voluntary</div><h3>Social activities</h3></div>
       <div class="phase-body">
         <p>On the evening of 1 September we walk to the Colosseum and the Fori Imperiali, a few minutes from the venue. On the evening of 2 September there is a social dinner, paid for by each participant. You choose what to join in the registration form, where you can also list allergies and dietary requirements.</p>
+      <div class="places">
+        <div>
+          <figure class="photo">
+            <img src="assets/photo_colosseum.jpg" width="1000" height="666" loading="lazy" alt="The Colosseum lit up at night">
+            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Rom_(IT),_Kolosseum_--_2024_--_0610.jpg" target="_blank" rel="noopener">Anil Öztas</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a></figcaption>
+          </figure>
+          <h4>Colosseum</h4>
+          <div class="links"><a href="https://colosseo.it/en/area/the-colosseum/" target="_blank" rel="noopener">Official website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Colosseum%2C+Rome" target="_blank" rel="noopener">Google Maps</a></div>
+        </div>
+        <div>
+          <figure class="photo">
+            <img src="assets/photo_fori_imperiali.jpg" width="1000" height="600" loading="lazy" alt="The Imperial Fora and Trajan's Markets seen across Via dei Fori Imperiali">
+            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Foro_Traiano,_Mercati_di_Traiano,_Fori_Imperiali.jpg" target="_blank" rel="noopener">Jorge Franganillo</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>, cropped</figcaption>
+          </figure>
+          <h4>Fori Imperiali</h4>
+          <div class="links"><a href="https://turismoroma.it/en/places/archaeological-area-imperial-fora" target="_blank" rel="noopener">City of Rome tourism page</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Fori+Imperiali%2C+Roma" target="_blank" rel="noopener">Google Maps</a></div>
+        </div>
+      </div>
       </div>
     </article>
   </section>
@@ -512,7 +545,27 @@
 
     <div class="ig">
       <h3 class="ig-label">Getting to Rome</h3>
-      <p class="ig-text">Rome is served by Fiumicino and Ciampino airports, and Roma Termini is the main railway station, with high-speed trains to most Italian cities. The venue is in Via Eudossiana 18, next to the church of San Pietro in Vincoli and close to the Cavour and Colosseo stops of metro line B.</p>
+      <p class="ig-text">Rome is served by Fiumicino and Ciampino airports, and Roma Termini is the main railway station, with high-speed trains to most Italian cities.</p>
+    </div>
+
+    <div class="ig" id="room">
+      <h3 class="ig-label">Reaching the room</h3>
+      <div>
+        <p class="ig-text">The Saletta degli Affreschi is in the Faculty of Civil and Industrial Engineering, Via Eudossiana 18, next to the church of San Pietro in Vincoli. The building surrounds a Renaissance cloister attributed to Giuliano da Sangallo.</p>
+        <p class="ig-text">From Termini, take metro line B towards Laurentina and get off at Cavour or Colosseo. Line C also stops at Colosseo. From either station it is a short walk uphill.</p>
+        <p class="ig-text">Enter from Via Eudossiana 18. The room is on the first floor, and the reception at the entrance can point you to it.</p>
+        <div class="room-photos">
+          <figure class="photo" id="room-photo" hidden><img alt="The Saletta degli Affreschi"><figcaption></figcaption></figure>
+          <figure class="photo">
+            <img src="assets/photo_cloister.jpg" width="1280" height="718" loading="lazy" alt="The cloister of the Faculty of Engineering, with its arcades and the central well">
+            <figcaption>The cloister of the faculty. Photo: <a href="https://commons.wikimedia.org/wiki/File:San_Pietro_in_Vincoli_-_Chiostro_1.jpg" target="_blank" rel="noopener">Luciano Tronati</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></figcaption>
+          </figure>
+        </div>
+        <div class="links">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/mHSrVJ2R2CSUPzJ88" target="_blank" rel="noopener">Open in Google Maps</a>
+          <a class="btn btn-outline" href="https://ici.web.uniroma1.it/en/location" target="_blank" rel="noopener">Faculty website</a>
+        </div>
+      </div>
     </div>
 
     <div class="ig">
@@ -626,8 +679,10 @@ const CONFIG = {
   venue:    "Saletta degli Affreschi, Faculty of Civil and Industrial Engineering<br>Sapienza University of Rome, Via Eudossiana 18, 00184 Rome",
   deadline: "To be announced",               // e.g. "15 January 2027"
   email:    "info@indepth2027.eu",
-  interestUrl: "",                           // indication of interest form; "" = "Not yet open"
+  interestUrl: "https://docs.google.com/forms/d/e/1FAIpQLScqhAfP_YNq7R8G7EzoVpR36XBtCWZpvUeV_g7jZIHfjrSWyA/viewform", // indication of interest form; "" = "Not yet open"
   applyUrl: "",                              // abstract submission form; "" = "Not yet open"
+  roomPhoto:       "",                       // e.g. "assets/photo_room.jpg"; "" = no photo of the room
+  roomPhotoCredit: "",                       // e.g. "The Saletta degli Affreschi. Photo: Name Surname"
   posterPdf:   "",                           // e.g. "assets/Poster_IN-DEPTH_2027.pdf"; leave "" to hide the poster section
   posterImage: "",                           // e.g. "assets/Poster_IN-DEPTH_2027.jpg" (optional preview)
   timeline: [                                 // key: true highlights the item
@@ -664,6 +719,13 @@ const PROGRAMME = [
   document.querySelectorAll('[data-cfg]').forEach(el=>{ el.innerHTML = CONFIG[el.dataset.cfg] || ''; });
   document.querySelectorAll('[data-cfg-mail]').forEach(a=>{ a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  if(CONFIG.roomPhoto){
+    const fig = document.getElementById('room-photo');
+    fig.querySelector('img').src = CONFIG.roomPhoto;
+    fig.querySelector('figcaption').textContent = CONFIG.roomPhotoCredit;
+    fig.hidden = false;
+  }
 
   if(CONFIG.posterPdf){
     const sec = document.getElementById('poster');

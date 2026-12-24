@@ -26,3 +26,12 @@ Sotto `CONFIG` c'è la lista `PROGRAMME`, divisa per giorni. Al posto di "Mornin
 ## Se qualcosa non va
 
 Su GitHub, nella scheda "Actions", ogni pubblicazione ha un segno verde o una croce rossa. Se il sito si rompe dopo una modifica, apri la cronologia del file (pulsante "History") e torna alla versione precedente. Spesso il problema è una virgola o una virgoletta mancante nel blocco `CONFIG`.
+
+## Foto
+
+La pagina Info ha uno spazio pronto per la foto della sala. Carica l'immagine in `assets` (larga circa 1300 pixel, meno di 500 KB) e compila in `index.html`:
+
+   `roomPhoto: "assets/photo_room.jpg",`
+   `roomPhotoCredit: "The Saletta degli Affreschi. Photo: Nome Cognome",`
+
+Le foto del chiostro, del Colosseo e dei Fori Imperiali vengono da Wikimedia Commons con licenza Creative Commons. Autore e licenza sotto ogni foto sono obbligatori: non toglierli.
