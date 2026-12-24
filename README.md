@@ -35,3 +35,7 @@ La pagina Info ha uno spazio pronto per la foto della sala. Carica l'immagine in
    `roomPhotoCredit: "The Saletta degli Affreschi. Photo: Nome Cognome",`
 
 Le foto del chiostro, del Colosseo e dei Fori Imperiali vengono da Wikimedia Commons con licenza Creative Commons. Autore e licenza sotto ogni foto sono obbligatori: non toglierli.
+
+## Esploratore di Io ed Europa
+
+I testi, i raggi e le fonti degli strati sono in `assets/interiors.js`, nel blocco `BODY` in alto. Per ogni strato `t` è il raggio esterno reale diviso per il raggio del corpo, `s` è quello mostrato di default (strati sottili ingranditi). Se cambi i valori reali, aggiorna anche la nota sotto l'esploratore in `index.html`.
