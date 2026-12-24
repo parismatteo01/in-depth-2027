@@ -173,6 +173,7 @@
   const MAX = 6;
   const $ = s => root.querySelector(s), canvas = $('canvas'), list = $('.in-layers'), box = $('.in-detail'), pic = $('.in-view img'), note = $('.in-body-note');
   let cur = 'io', sel = BODY.io.start, real = false, touched = false, visible = false, raf = 0, last = 0;
+  let whole = false, cut = 0, t0 = 0, seen = false;   // cut: 0 closed globe, 1 open
   let yaw = -.12, pitch = .2, radii = BODY.io.layers.map(l=>l.s), needs = true, moving = 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -187,16 +188,17 @@
     BODY[cur].layers.map((l,i)=>[l,i]).reverse().forEach(([l,i])=>{
       const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', i===sel); b.dataset.i = i;
       b.innerHTML = '<i></i><span></span>'; b.firstChild.style.background = l.colour; b.lastChild.textContent = l.name;
-      b.onclick = ()=>pick(i); list.append(b);
+      b.onclick = ()=>{ if(whole && i<BODY[cur].layers.length-1){ whole = $('.in-whole').checked = false; } pick(i); }; list.append(b);
     });
   }
   function pick(i){ sel = i; list.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.i===i)); detail(); wake(); }
   function body(k){
     cur = k; sel = BODY[k].start; root.querySelectorAll('[data-body]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.body===k));
     radii = BODY[k].layers.map(l=>real?l.t:l.s); canvas.setAttribute('aria-label', BODY[k].alt); note.textContent = BODY[k].note;
-    if(!prog){ pic.src = 'assets/interior_'+k+'.webp'; pic.alt = BODY[k].alt; } layers(); detail(); load(k); wake();
+    if(!prog){ pic.src = 'assets/interior_'+k+'.webp'; pic.alt = BODY[k].alt; } layers(); detail(); load(k); if(!calm){ cut = 0; t0 = performance.now()+250; } wake();
   }
-  root.querySelectorAll('[data-body]').forEach(b=>b.onclick = ()=>body(b.dataset.body));
+  root.querySelectorAll('[data-body]').forEach(b=>{ b.onclick = ()=>body(b.dataset.body); b.onpointerenter = ()=>load(b.dataset.body); });
+  $('.in-whole').onchange = e=>{ whole = e.target.checked; t0 = 0; wake(); };
   $('.in-real').onchange = e=>{ real = e.target.checked; wake(); };
 
   /* ---- WebGL ---- */
@@ -211,13 +213,12 @@
   uniform vec2 res; uniform mat3 rot; uniform float R[6], M[6]; uniform vec3 C[6]; uniform vec2 S, surf; uniform float cnt, core, warm, lon, ready, aa; uniform sampler2D map;
   const float PI=3.14159265;
   // cut: a wedge between two half planes through the polar axis (object frame, z = north)
-  const vec2 D1=vec2(-0.4067,-0.9135), D2=vec2(0.9781,0.2079);
-  const vec3 N1=vec3(0.9135,-0.4067,0.), N2=vec3(0.2079,-0.9781,0.);
+  uniform vec2 D1, D2; uniform vec3 N1, N2;
   float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
   float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
     return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}
   float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
-  bool wedge(vec3 p){return dot(p,N1)>0.&&dot(p,N2)>0.;}
+  bool wedge(vec3 p){return dot(D1,D2)<.9999&&dot(p,N1)>0.&&dot(p,N2)>0.;}
   float face(vec3 o,vec3 d,vec3 N,vec2 D){float k=dot(d,N);if(k>-1e-4)return 1e3;float t=-dot(o,N)/k;vec3 p=o+t*d;return (t>1e-3&&dot(p.xy,D)>0.&&dot(p,p)<1.)?t:1e3;}
   float ball(vec3 o,vec3 d,float r){float b=dot(o,d),c=dot(o,o)-r*r,q=b*b-c;if(q<0.)return 1e3;float t=-b-sqrt(q);return t>1e-3?t:1e3;}
   // returns distance; id 1 surface, 2 face 1, 3 face 2, 4 core
@@ -276,20 +277,35 @@
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) throw new Error('link');
     gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const a = gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    ['res','rot','R','M','C','S','surf','cnt','core','warm','lon','ready','aa','map'].forEach(n=>U[n] = gl.getUniformLocation(prog,n));
+    ['res','rot','R','M','C','S','surf','cnt','core','warm','lon','ready','aa','map','D1','D2','N1','N2'].forEach(n=>U[n] = gl.getUniformLocation(prog,n));
   }
-  function load(k){
-    if(!gl || tex[k] || !visible) return; tex[k] = {ok:false}; const im = new Image();
-    im.onload = ()=>{ const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); tex[k] = {ok:true,t}; wake(); };
-    im.src = BODY[k].map;
+  // Every body gets a 512 px map as soon as the section is near, so a change is immediate; the sharp maps follow one at a time.
+  const full = {};
+  function fetchMap(k, small){
+    return new Promise(done=>{ const im = new Image();
+      im.onload = ()=>(im.decode?im.decode().catch(()=>{}):Promise.resolve()).then(()=>{
+        if(!(small && tex[k])){ const old = tex[k], t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+          gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+          tex[k] = {ok:true,t}; if(old) gl.deleteTexture(old.t); if(k===cur) wake(); }
+        done(); });
+      im.onerror = done; im.src = small ? BODY[k].map.replace('.jpg','_small.jpg') : BODY[k].map; });
+  }
+  function load(k){ if(gl && prog && visible && !full[k]) full[k] = fetchMap(k); return full[k]; }
+  let started = false;
+  async function loadAll(){
+    if(started || !gl || !prog) return; started = true; const all = Object.keys(BODY);
+    load(cur); await Promise.all(all.map(k=>fetchMap(k,true))); await full[cur];
+    if(navigator.connection && navigator.connection.saveData) return;
+    for(const k of all){ if(!full[k]) full[k] = fetchMap(k); await full[k]; }
   }
   function matrix(){ // view -> object, rows act on (right, into the screen, up)
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     return [[cy,-sy*cp,-sy*sp],[sy,cy*cp,cy*sp],[0,-sp,cp]]; }
+  const T0 = now => now < t0;   // short pause on the closed globe before it opens
   function draw(now){
     raf = 0; const dt = Math.min(60, now-last); last = now; const L = BODY[cur].layers; let anim = false;
     radii = radii.map((r,i)=>{ const g = real?L[i].t:L[i].s, d = g-r; if(Math.abs(d)<2e-4) return g; anim = true; return r+d*Math.min(1,dt*.007); });
+    const goal = whole||!seen?0:1; if(cut!==goal && !(goal && T0(now))){ cut = calm?goal:Math.max(0,Math.min(1,cut+Math.sign(goal-cut)*dt/900)); anim = true; } else if(cut!==goal) anim = true;
     const spin = !touched && !calm && visible; if(spin){ yaw = -.12 + .30*Math.sin(now*.00035); anim = true; }
     const fine = !anim && !moving, dpr = Math.min(window.devicePixelRatio||1, fine?2:1.5), w = Math.round(canvas.clientWidth*dpr);
     if(canvas.width!==w){ canvas.width = w; canvas.height = w; }
@@ -298,8 +314,13 @@
     const pad = (a,v)=>a.concat(Array(MAX-a.length).fill(v));
     gl.uniform1fv(U.R,pad(radii,1)); gl.uniform1fv(U.M,pad(L.map(l=>l.m),0)); gl.uniform3fv(U.C,pad(L.map(l=>l.c||[.2,.16,.13]),[0,0,0]).flat());
     gl.uniform2f(U.S,sel?radii[sel-1]:-9,radii[sel]); gl.uniform2f(U.surf,b.lum,b.bump); gl.uniform1f(U.cnt,L.length); gl.uniform1f(U.core,sel?0:1); gl.uniform1f(U.warm,b.warm); gl.uniform1f(U.lon,b.lon); gl.uniform1f(U.aa,fine?1:0);
+    const W = wedge(); gl.uniform2fv(U.D1,W.D1); gl.uniform2fv(U.D2,W.D2); gl.uniform3fv(U.N1,W.N1); gl.uniform3fv(U.N2,W.N2);
     gl.uniform1f(U.ready,T&&T.ok?1:0); if(T&&T.ok) gl.bindTexture(gl.TEXTURE_2D,T.t);
     gl.drawArrays(gl.TRIANGLES,0,3); if(anim && visible) wake();
+  }
+  function wedge(){ // half planes of the cut, opening around longitude -51 degrees
+    const h = 1.0996*cut*cut*(3-2*cut), a = -.8901-h, b = -.8901+h;
+    return { D1:[Math.cos(a),Math.sin(a)], D2:[Math.cos(b),Math.sin(b)], N1:[-Math.sin(a),Math.cos(a),0], N2:[Math.sin(b),-Math.cos(b),0] };
   }
   function wake(){ if(gl && prog && !raf) raf = requestAnimationFrame(draw); }
   if(gl){ try{ init(); }catch(e){ console.warn('Interior explorer:', e.message); prog = null; } }
@@ -310,9 +331,9 @@
     const b = canvas.getBoundingClientRect(), k = 2.12/b.width, x = (e.clientX-b.left-b.width/2)*k, z = -(e.clientY-b.top-b.height/2)*k, M = matrix();
     const mul = v=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]), o = mul([x,-3,z]), d = mul([0,1,0]), dot = (a,c)=>a[0]*c[0]+a[1]*c[1]+a[2]*c[2], at = t=>o.map((v,i)=>v+t*d[i]);
     const ball = r=>{ const q = dot(o,d)**2-dot(o,o)+r*r; return q<0?1e3:-dot(o,d)-Math.sqrt(q); }, t = ball(1); if(t>900) return -1;
-    const N1 = [.9135,-.4067,0], N2 = [.2079,-.9781,0], p = at(t); if(!(dot(p,N1)>0&&dot(p,N2)>0)) return radii.length-1;
+    const {N1,N2,D1,D2} = wedge(), p = at(t); if(cut<.05||!(dot(p,N1)>0&&dot(p,N2)>0)) return radii.length-1;
     const face = (N,D)=>{ const q = dot(d,N); if(q>-1e-4) return 1e3; const s = -dot(o,N)/q, c = at(s); return c[0]*D[0]+c[1]*D[1]>0&&dot(c,c)<1?s:1e3; };
-    const m = Math.min(ball(radii[0]),face(N1,[-.4067,-.9135]),face(N2,[.9781,.2079])); if(m>900) return -1;
+    const m = Math.min(ball(radii[0]),face(N1,D1),face(N2,D2)); if(m>900) return -1;
     const r = Math.sqrt(dot(at(m),at(m))); const i = r<=radii[0]+1e-3?0:radii.findIndex(q=>r<q); return i<0?radii.length-1:i;
   }
   let from = null;
@@ -326,7 +347,8 @@
   const up = e=>{ if(from && !from.far && e.type==='pointerup'){ const i = probe(e); if(i>=0){ touched = true; pick(i); } } from = null; moving = 0; wake(); };
   canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',up);
   canvas.addEventListener('keydown',e=>{ const k = {ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key]; if(!k) return; e.preventDefault(); touched = true; yaw += k[0]; pitch = Math.max(-1.1,Math.min(1.1,pitch+k[1])); wake(); });
-  new IntersectionObserver(es=>{ visible = es[es.length-1].isIntersecting; if(visible){ load(cur); wake(); } },{rootMargin:'200px'}).observe(canvas);
+  new IntersectionObserver(es=>{ visible = es[es.length-1].isIntersecting; if(visible){ load(cur); loadAll(); wake(); } },{rootMargin:'200px'}).observe(canvas);
+  new IntersectionObserver((es,o)=>{ if(es.some(e=>e.isIntersecting)){ seen = true; t0 = performance.now()+350; o.disconnect(); wake(); } },{threshold:.45}).observe(canvas);
   addEventListener('resize',wake);
   body('io');
 })();

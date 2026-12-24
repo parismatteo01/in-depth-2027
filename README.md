@@ -40,6 +40,8 @@ Le foto del chiostro, del Colosseo e dei Fori Imperiali vengono da Wikimedia Com
 
 Corpi presenti: Mercurio, Venere, Marte, Io, Europa, Ganimede, Encelado e Titano. Testi, raggi e fonti sono in `assets/interiors.js`, nei blocchi `REF` (fonti) e `BODY` (corpi e strati, dal centro verso l'esterno, al massimo 6 per corpo). Per ogni strato `t` è il raggio esterno reale diviso per il raggio del corpo, `s` è quello mostrato di default con gli strati sottili ingranditi, `m` è il materiale. `note` spiega da dove vengono le proporzioni reali: se cambi un raggio, aggiorna anche quella.
 
-Dopo una modifica aumenta il numero in `interiors.js?v=4` alla fine di `index.html`, altrimenti i browser mostrano la versione vecchia. Le immagini `interior_*.webp` compaiono solo nei browser senza WebGL.
+Dopo una modifica aumenta il numero in `interiors.js?v=5` alla fine di `index.html`, altrimenti i browser mostrano la versione vecchia. Le immagini `interior_*.webp` compaiono solo nei browser senza WebGL.
+
+Ogni mappa ha una copia piccola `map_*_small.jpg` (512 × 256) che si carica per prima: se cambi una mappa, aggiorna anche quella. Le miniature sui pulsanti sono `globe_*.webp`.
 
 Le mappe `map_*.jpg` vengono dai mosaici USGS. I colori sono aggiunti per Europa, Venere, Encelado e Titano e corretti per Mercurio e Marte; per Ganimede sono riempite le lacune vicino ai poli.

@@ -102,6 +102,7 @@
   .in-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center;}
   .in-view canvas{display:block; width:100%; max-width:520px; aspect-ratio:1; margin:0 auto; touch-action:pan-y; cursor:pointer;}
   .in-view img{display:none; width:100%; max-width:520px; margin:0 auto;}
+  .in-bodies img{display:block; width:44px; height:44px; margin:2px auto 6px;}
   .no-gl .in-view canvas,.no-gl .in-toggle{display:none;} .no-gl .in-view img{display:block;}
   .in-bodies{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:26px;}
   .interiors button{font:inherit; color:inherit; background:none; border:1px solid var(--deep-line); border-radius:var(--radius); cursor:pointer; min-height:44px;}
@@ -116,7 +117,8 @@
   .in-detail h3{font-size:1.5rem; margin-bottom:.4em;}
   .in-detail p{margin:0 0 14px;} .in-how strong{display:block; color:var(--gold); font-weight:500;}
   .in-refs{font-size:.9rem; color:var(--on-deep-soft);}
-  .in-toggle{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; min-height:44px; cursor:pointer;}
+  .in-toggles{display:flex; flex-wrap:wrap; justify-content:center; gap:0 28px; margin-top:18px;}
+  .in-toggle{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer;}
   .in-toggle input{width:20px; height:20px; accent-color:var(--accent);}
   .in-note{font-size:.85rem; color:var(--on-deep-soft); margin:32px 0 0; max-width:none;}
   @media (max-width:860px){ .interiors{padding:56px 0; margin-bottom:64px;} .in-grid{grid-template-columns:1fr; gap:28px;} .in-detail{min-height:0;} }
@@ -382,10 +384,10 @@
         <div class="in-view">
           <canvas tabindex="0" role="img" aria-label="Cutaway of Io"></canvas>
           <img src="assets/interior_io.webp" alt="Cutaway of Io showing core, mantle, partially molten layer and lithosphere" loading="lazy">
-          <label class="in-toggle"><input type="checkbox" class="in-real"> Show real proportions</label>
+          <div class="in-toggles"><label class="in-toggle"><input type="checkbox" class="in-real"> Show real proportions</label><label class="in-toggle"><input type="checkbox" class="in-whole"> Show the whole globe</label></div>
         </div>
         <div>
-          <div class="in-bodies"><button type="button" data-body="mercury">Mercury</button><button type="button" data-body="venus">Venus</button><button type="button" data-body="mars">Mars</button><button type="button" data-body="io">Io</button><button type="button" data-body="europa">Europa</button><button type="button" data-body="ganymede">Ganymede</button><button type="button" data-body="enceladus">Enceladus</button><button type="button" data-body="titan">Titan</button></div>
+          <div class="in-bodies"><button type="button" data-body="mercury"><img src="assets/globe_mercury.webp" alt="" width="44" height="44" loading="lazy">Mercury</button><button type="button" data-body="venus"><img src="assets/globe_venus.webp" alt="" width="44" height="44" loading="lazy">Venus</button><button type="button" data-body="mars"><img src="assets/globe_mars.webp" alt="" width="44" height="44" loading="lazy">Mars</button><button type="button" data-body="io"><img src="assets/globe_io.webp" alt="" width="44" height="44" loading="lazy">Io</button><button type="button" data-body="europa"><img src="assets/globe_europa.webp" alt="" width="44" height="44" loading="lazy">Europa</button><button type="button" data-body="ganymede"><img src="assets/globe_ganymede.webp" alt="" width="44" height="44" loading="lazy">Ganymede</button><button type="button" data-body="enceladus"><img src="assets/globe_enceladus.webp" alt="" width="44" height="44" loading="lazy">Enceladus</button><button type="button" data-body="titan"><img src="assets/globe_titan.webp" alt="" width="44" height="44" loading="lazy">Titan</button></div>
           <div class="in-layers"></div>
           <div class="in-detail" aria-live="polite"></div>
         </div>
@@ -863,6 +865,6 @@ const PROGRAMME = [
   window.addEventListener('hashchange', ()=>set(false));
 })();
 </script>
-<script src="assets/interiors.js?v=4"></script>
+<script src="assets/interiors.js?v=5"></script>
 </body>
 </html>
