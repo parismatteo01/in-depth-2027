@@ -123,6 +123,29 @@
   .in-note{font-size:.85rem; color:var(--on-deep-soft); margin:32px 0 0; max-width:none;}
   @media (max-width:860px){ .interiors{padding:56px 0; margin-bottom:64px;} .in-grid{grid-template-columns:1fr; gap:28px;} .in-detail{min-height:0;} }
 
+  /* ---------- Fit the interior of Io ---------- */
+  .fit{padding:88px 0 24px;}
+  .fit h2{font-size:clamp(1.8rem,3vw,2.4rem); font-weight:400; margin-bottom:10px;}
+  .fit-lede{color:var(--ink-soft); margin:0 0 36px; max-width:68ch;}
+  .fit-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start;}
+  .fit-row{margin-bottom:18px;} .fit-row label{display:flex; justify-content:space-between; gap:12px;}
+  .fit-ends{display:flex; justify-content:space-between; font-size:.85rem; color:var(--ink-soft);}
+  .fit-row output{white-space:nowrap; font-weight:500; font-variant-numeric:tabular-nums;}
+  .fit-row input{display:block; width:100%; height:34px; margin:0; accent-color:var(--accent); cursor:pointer;}
+  .fit-out{display:grid; grid-template-columns:124px minmax(0,1fr); gap:28px; align-items:center; margin-top:28px;}
+  .fit-out svg{display:block; width:124px; height:124px;}
+  .fit-g+.fit-g{margin-top:18px;} .fit-g p{display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 12px; margin:0 0 8px; font-size:.95rem; max-width:none;}
+  .fit-val{font-variant-numeric:tabular-nums;} .fit-state{color:var(--accent-ink);} .good .fit-state{color:#1F6B4A; font-weight:500;}
+  .fit-bar{position:relative; height:12px; background:var(--line); border-radius:6px;}
+  .fit-bar::before{content:""; position:absolute; left:47.9%; width:4.2%; top:-3px; bottom:-3px; background:#5FA886; border-radius:3px;}
+  .fit-mark{position:absolute; top:-6px; width:4px; height:24px; margin-left:-2px; background:var(--ink); border-radius:2px;}
+  .fit-say{margin:24px 0 0; min-height:5.1em;}
+  .fit-plot canvas{display:block; width:100%; aspect-ratio:5/4;}
+  .fit-btns{display:flex; flex-wrap:wrap; gap:12px; margin:18px 0 14px;} .fit-btns button{font-size:.95rem; min-height:44px;} .fit-btns button:disabled{opacity:.75; cursor:default;}
+  .fit-res{margin:0; min-height:5.1em;}
+  .fit-note{font-size:.85rem; color:var(--ink-soft); margin:28px 0 0; max-width:none;} .fit-note a{color:var(--accent-ink);}
+  @media (max-width:860px){ .fit{padding-top:64px;} .fit-grid{grid-template-columns:minmax(0,1fr); gap:32px;} .fit-out{grid-template-columns:88px minmax(0,1fr); gap:18px;} .fit-out svg{width:88px; height:88px;} .fit-say,.fit-res{min-height:0;} }
+
   /* ---------- Phases (strata) ---------- */
   .strata-head{padding-bottom:36px;}
   .strata-head h2{font-size:clamp(1.8rem,3vw,2.4rem); font-weight:400; margin-bottom:6px;}
@@ -408,6 +431,34 @@
       <li class="s4"><div class="h-in"><span class="s-num" aria-hidden="true">4</span><h3>Round table</h3><p>From interior parameters to ocean depth, crust thickness and dissipated power, and ideas for joint work after the workshop.</p></div></li>
     </ol>
     <div class="h-in strata-foot"><a href="#programme">Read the full programme</a></div>
+  </section>
+
+  <section class="fit" id="fit" aria-labelledby="fit-title">
+    <div class="h-in">
+      <h2 id="fit-title">Fit the interior of Io</h2>
+      <p class="fit-lede">Io here has only two layers, a core and a mantle. Move the sliders until the model matches the mean density and the moment of inertia obtained with the Galileo spacecraft, then look for a second solution. This is the inverse problem of the third module, in its simplest form.</p>
+      <div class="fit-grid">
+        <div>
+            <div class="fit-row"><label for="fit-rc">Core radius<output id="fit-rc-v" for="fit-rc"></output></label><input type="range" id="fit-rc" min="300" max="1200" step="5" value="500" autocomplete="off"></div>
+            <div class="fit-row"><label for="fit-dc">Core density<output id="fit-dc-v" for="fit-dc"></output></label><input type="range" id="fit-dc" min="5150" max="8000" step="50" value="6500" autocomplete="off"><div class="fit-ends" aria-hidden="true"><span>iron and iron sulphide</span><span>pure iron</span></div></div>
+            <div class="fit-row"><label for="fit-dm">Mantle density<output id="fit-dm-v" for="fit-dm"></output></label><input type="range" id="fit-dm" min="3000" max="3500" step="5" value="3400" autocomplete="off"></div>
+            <div class="fit-out">
+              <svg viewBox="0 0 124 124" aria-hidden="true"><circle id="fit-mantle" cx="62" cy="62" r="58"/><circle id="fit-core" cx="62" cy="62" r="20"/></svg>
+              <div>
+              <div class="fit-g" data-k="rho"><p><span>Mean density: <span class="fit-val"></span></span><span class="fit-state"></span></p><div class="fit-bar"><i class="fit-mark"></i></div></div>
+              <div class="fit-g" data-k="moi"><p><span>Moment of inertia: <span class="fit-val"></span></span><span class="fit-state"></span></p><div class="fit-bar"><i class="fit-mark"></i></div></div>
+              </div>
+            </div>
+            <p class="fit-say" aria-live="polite"></p>
+        </div>
+        <div class="fit-plot">
+          <canvas role="img" aria-label="Plot of core density against core radius. The ring is your model, gold dots are the solutions you found, blue dots are random models that fit."></canvas>
+          <div class="fit-btns"><button type="button" class="btn btn-primary fit-run">Try a million random models</button><button type="button" class="btn btn-outline fit-reset">Start again</button></div>
+          <p class="fit-res" aria-live="polite"></p>
+        </div>
+      </div>
+      <p class="fit-note">Data: mean density 3527.8 ± 2.9 kg/m³ and moment of inertia factor 0.37685 ± 0.00035 (<a href="https://doi.org/10.1029/2000JE001367" target="_blank" rel="noopener">Anderson et al. 2001</a>). The green bands are about three times wider, so that the sliders can reach them. The model has uniform layers and ignores melt, crust and compression. Real inversions add the tides and the magnetic field to reduce the number of solutions, and the <a href="#programme">third module</a> shows how to do it with MCMC.</p>
+    </div>
   </section>
 
   <section class="h-poster" id="poster" hidden>
@@ -866,5 +917,6 @@ const PROGRAMME = [
 })();
 </script>
 <script src="assets/interiors.js?v=5"></script>
+<script src="assets/fit.js?v=1"></script>
 </body>
 </html>

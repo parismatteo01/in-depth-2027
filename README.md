@@ -36,6 +36,10 @@ La pagina Info ha uno spazio pronto per la foto della sala. Carica l'immagine in
 
 Le foto del chiostro, del Colosseo e dei Fori Imperiali vengono da Wikimedia Commons con licenza Creative Commons. Autore e licenza sotto ogni foto sono obbligatori: non toglierli.
 
+## "Fit the interior of Io"
+
+Il gioco è in `assets/fit.js`: modello a due strati, dati di Anderson et al. 2001 nel blocco `DATA` (`v` valore, `tol` metà larghezza della fascia verde), limiti dei cursori in `LIM` (da tenere uguali a `min` e `max` in `index.html`). Dopo una modifica aumenta il numero in `fit.js?v=1` alla fine di `index.html`.
+
 ## Esploratore degli interni
 
 Corpi presenti: Mercurio, Venere, Marte, Io, Europa, Ganimede, Encelado e Titano. Testi, raggi e fonti sono in `assets/interiors.js`, nei blocchi `REF` (fonti) e `BODY` (corpi e strati, dal centro verso l'esterno, al massimo 6 per corpo). Per ogni strato `t` è il raggio esterno reale diviso per il raggio del corpo, `s` è quello mostrato di default con gli strati sottili ingranditi, `m` è il materiale. `note` spiega da dove vengono le proporzioni reali: se cambi un raggio, aggiorna anche quella.
