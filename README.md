@@ -8,7 +8,7 @@ Tutto il sito sta in `index.html`. Le immagini e i PDF stanno nella cartella `as
 
 1. Apri `index.html` su GitHub e clicca sulla matita in alto a destra.
 2. Cerca il blocco che inizia con `const CONFIG = {`. Si trova verso la fine del file e si fa prima con Cmd+F.
-3. Cambia solo il testo tra virgolette. Per esempio `dates: "15–17 April 2027"` oppure `deadline: "15 January 2027"`. Il link del modulo Google va in `applyUrl`.
+3. Cambia solo il testo tra virgolette. Per esempio `dates: "15–17 April 2027"` oppure `deadline: "15 January 2027"`. I link dei moduli Google vanno in `interestUrl` (indication of interest) e `applyUrl` (abstract). Se il campo è vuoto, il pulsante dice "Not yet open". Il modulo di registrazione non sta sul sito: il link si manda solo ai selezionati.
 4. Clicca su "Commit changes" e conferma.
 
 ## Caricare la locandina
@@ -21,7 +21,7 @@ Tutto il sito sta in `index.html`. Le immagini e i PDF stanno nella cartella `as
 
 ## Inserire il programma giorno per giorno
 
-Sotto `CONFIG` c'è `const PROGRAMME = [];`. Sopra trovi un esempio commentato da copiare. I tipi disponibili sono `session`, `handson`, `break`, `social` e `other`.
+Sotto `CONFIG` c'è la lista `PROGRAMME`, divisa per giorni. Al posto di "Morning" e "Afternoon" puoi scrivere gli orari, per esempio `time: "09:30 – 11:00"`. I tipi disponibili sono `session`, `handson`, `break`, `social` e `other`.
 
 ## Se qualcosa non va
 

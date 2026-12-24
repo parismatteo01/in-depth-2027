@@ -113,6 +113,15 @@
   .strata-foot{padding-top:28px;}
   .strata-foot a{color:var(--accent-ink);}
 
+  /* ---------- Application steps ---------- */
+  .steps{list-style:none; counter-reset:st; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px;}
+  .steps li{counter-increment:st; background:var(--bg-raised); border:1px solid var(--line); border-top:3px solid var(--accent); padding:20px 22px 24px; display:flex; flex-direction:column; align-items:flex-start;}
+  .steps li::before{content:counter(st); font-family:"Newsreader",Georgia,serif; font-size:2.2rem; line-height:1; color:var(--accent); margin-bottom:8px;}
+  .steps h4{font-size:1.2rem; margin:0 0 6px;}
+  .steps p{color:var(--ink-soft); margin:0 0 18px; font-size:.95rem; line-height:1.6;}
+  .steps .btn{margin-top:auto;}
+  @media (max-width:960px){ .steps{grid-template-columns:1fr;} }
+
   /* ---------- Poster ---------- */
   .h-poster{padding:88px 0 0;}
   .h-poster-grid{display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:56px; align-items:center;}
@@ -315,14 +324,14 @@
       <div class="h-intro-body">
         <p>Gravity fields, tidal deformation and induced magnetic fields are most of what we can measure about the inside of a planet or a moon. Linking them to a model of the interior means solving two problems. The forward problem predicts what a given internal structure would produce. The inverse problem works back from the data to the set of structures that fit them, and to how well each parameter is constrained.</p>
         <p>Juno has measured the tidal response of Io, and JUICE and Europa Clipper will return gravity, altimetry and magnetic data for Ganymede, Europa and Callisto. Reading these data requires numerical models that couple non-linear rheology, heat transport and multiphase dynamics, together with statistical methods that can handle the non-uniqueness of the solution.</p>
-        <p>The workshop brings together about 20 PhD students and young postdocs. Each part of the programme starts with lectures and continues with a hands-on session: participants build a finite element model, then run a Markov chain Monte Carlo inversion on synthetic data. A final round table looks at how the uncertainties on interior parameters translate into ice shell thickness, ocean depth and dissipated tidal power, which are the quantities that matter when assessing whether an ocean world could be habitable.</p>
+        <p>The workshop brings together 20 to 30 PhD students and young postdocs. On the first morning participants can present their own work in short talks. Three modules follow, each with lectures and hands-on work: participants build a finite element model, then run a Markov chain Monte Carlo inversion on synthetic data. A final round table looks at how the uncertainties on interior parameters translate into ice shell thickness, ocean depth and dissipated tidal power, which are the quantities that matter when assessing whether an ocean world could be habitable.</p>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="phases-title">
     <div class="h-in strata-head">
-      <h2 id="phases-title">Three phases and a round table</h2>
+      <h2 id="phases-title">Three modules and a round table</h2>
       <p>From the measurements to the models and back.</p>
     </div>
     <ol class="strata-list">
@@ -348,7 +357,7 @@
   <section class="hosts">
     <div class="h-in">
       <h2>Organisers and support</h2>
-      <p>The workshop is organised by researchers at INAF-IAPS and Sapienza University of Rome. Travel grants for participants are funded by the Società Italiana di Scienze Planetarie Angioletta Coradini (SISP-AC).</p>
+      <p>The workshop is organised by researchers at INAF-IAPS and Sapienza University of Rome. It is supported by the Società Italiana di Scienze Planetarie Angioletta Coradini (SISP-AC).</p>
       <div class="logo-band">
         <img class="lg-inaf" src="assets/logo_inaf.png" alt="INAF, Istituto Nazionale di Astrofisica">
         <img class="lg-iaps" src="assets/logo_iaps.png" alt="IAPS, Istituto di Astrofisica e Planetologia Spaziali">
@@ -364,13 +373,25 @@
   <section class="inner">
     <div class="page-head">
       <h2>Programme</h2>
-      <p class="lede">Lectures first, then hands-on work on the same topics.</p>
+      <p class="lede">Short talks by the participants, three modules and a round table over three days.</p>
+    </div>
+
+    <div class="ig">
+      <h3 class="ig-label">Daily schedule</h3>
+      <div><div id="programme-grid"></div></div>
     </div>
 
     <article class="phase">
-      <div><div class="phase-k">Phase 1</div><h3>Observational constraints and planetary geodesy</h3></div>
+      <div><div class="phase-k">First morning</div><h3>Short talks by the participants</h3></div>
       <div class="phase-body">
-        <p>The first phase covers the observables that constrain the interior of a body and the techniques used to acquire them: radio science based on spacecraft tracking, laser altimetry and magnetometry. For each one we discuss the quantitative link between the measurement and the internal properties it is sensitive to.</p>
+        <p>Each speaker has 4 to 5 minutes to present their work to the group. Talks are based on the submitted abstracts and are voluntary.</p>
+      </div>
+    </article>
+
+    <article class="phase">
+      <div><div class="phase-k">Module 1</div><h3>Observational constraints and planetary geodesy</h3></div>
+      <div class="phase-body">
+        <p>The first module covers the observables that constrain the interior of a body and the techniques used to acquire them: radio science based on spacecraft tracking, laser altimetry and magnetometry. For each one we discuss the quantitative link between the measurement and the internal properties it is sensitive to.</p>
         <ul class="topics">
           <li>Gravity field and harmonic coefficients</li>
           <li>Moment of inertia</li>
@@ -381,9 +402,9 @@
     </article>
 
     <article class="phase">
-      <div><div class="phase-k">Phase 2</div><h3>Forward modelling</h3></div>
+      <div><div class="phase-k">Module 2</div><h3>Forward modelling</h3></div>
       <div class="phase-body">
-        <p>The second phase introduces physical models of planetary interiors built from conservation equations, with attention to the rheology of rock and ice and to systems where melt or water coexist with a solid matrix.</p>
+        <p>The second module introduces physical models of planetary interiors built from conservation equations, with attention to the rheology of rock and ice and to systems where melt or water coexist with a solid matrix.</p>
         <ul class="topics">
           <li>Conservation equations</li>
           <li>Convection and heat transport</li>
@@ -395,9 +416,9 @@
     </article>
 
     <article class="phase">
-      <div><div class="phase-k">Phase 3</div><h3>Inverse problem and Bayesian inference</h3></div>
+      <div><div class="phase-k">Module 3</div><h3>Inverse problem and Bayesian inference</h3></div>
       <div class="phase-body">
-        <p>The third phase moves from data to models. Participants see how to write a likelihood for geophysical observables, how to explore a parameter space where many solutions fit the data, and how to report the resulting uncertainties.</p>
+        <p>The third module moves from data to models. Participants see how to write a likelihood for geophysical observables, how to explore a parameter space where many solutions fit the data, and how to report the resulting uncertainties.</p>
         <ul class="topics">
           <li>Building the likelihood</li>
           <li>Dealing with non-uniqueness</li>
@@ -415,10 +436,12 @@
       </div>
     </article>
 
-    <div class="ig ig-last">
-      <h3 class="ig-label">Daily schedule</h3>
-      <div><div id="programme-grid"></div></div>
-    </div>
+    <article class="phase">
+      <div><div class="phase-k">Voluntary</div><h3>Social activities</h3></div>
+      <div class="phase-body">
+        <p>On the evening of 1 September we walk to the Colosseum and the Fori Imperiali, a few minutes from the venue. On the evening of 2 September there is a social dinner, paid for by each participant. You choose what to join in the registration form, where you can also list allergies and dietary requirements.</p>
+      </div>
+    </article>
   </section>
 </div>
 
@@ -427,12 +450,12 @@
   <section class="inner">
     <div class="page-head">
       <h2>How to apply</h2>
-      <p class="lede">About 20 places, assigned on the basis of CV and motivation.</p>
+      <p class="lede">20 to 30 places, assigned on the basis of abstract, CV and motivation.</p>
     </div>
 
     <div class="ww">
       <div><div class="ww-k">Who can apply</div><div class="ww-big">PhD students and postdocs</div><p>Aged 35 or under at the time of the workshop.</p></div>
-      <div class="ww-where"><div class="ww-k">Application deadline</div><div class="ww-big" data-cfg="deadline"></div><p class="ww-addr">The application asks for a short CV and a motivation statement.</p></div>
+      <div class="ww-where"><div class="ww-k">Abstract deadline</div><div class="ww-big" data-cfg="deadline"></div><p class="ww-addr">Abstract, CV and motivation are sent with the same form.</p></div>
     </div>
 
     <div class="ig">
@@ -447,14 +470,14 @@
     <div class="ig">
       <h3 class="ig-label">Selection</h3>
       <div>
-        <p class="ig-text">Applications are evaluated on CV and motivation. In forming the group we also look for participants from different Italian institutions and for gender balance, and we give attention to applicants with limited funding for travel.</p>
+        <p class="ig-text">Participants are selected on the basis of abstract, CV and motivation. In forming the group we also look for participants from different institutions and for gender balance.</p>
       </div>
     </div>
 
     <div class="ig">
-      <h3 class="ig-label">Travel grants</h3>
+      <h3 class="ig-label">Costs</h3>
       <div>
-        <p class="ig-text">The Società Italiana di Scienze Planetarie Angioletta Coradini (SISP-AC) funds four to five SISP-AC Travel Grants, which cover travel and accommodation for selected participants. You can ask for one in the application form.</p>
+        <p class="ig-text">There is no registration fee. Coffee breaks are provided. Participants pay for their own travel, accommodation and social dinner.</p>
       </div>
     </div>
 
@@ -464,11 +487,12 @@
     </div>
 
     <div class="ig ig-last">
-      <h3 class="ig-label">Application form</h3>
-      <div>
-        <p class="ig-text" id="apply-note"></p>
-        <a class="btn btn-primary" id="apply-btn" href="#" target="_blank" rel="noopener">Open the application form</a>
-      </div>
+      <h3 class="ig-label">Three steps</h3>
+      <ol class="steps">
+        <li><h4>Indication of interest</h4><p>Tell us that you would like to come. It takes two minutes, is not binding and does not reserve a place.</p><a class="btn btn-primary" data-form="interestUrl" data-closed="Not yet open" target="_blank" rel="noopener">Fill in the form</a></li>
+        <li><h4>Abstract submission</h4><p>Send your abstract with a link to your CV and a motivation statement. The selection is based on this form.</p><a class="btn btn-primary" data-form="applyUrl" data-closed="Not yet open" target="_blank" rel="noopener">Submit your abstract</a></li>
+        <li><h4>Registration</h4><p>Selected participants receive the registration form by email. There they choose whether to give a short talk and join the social activities.</p></li>
+      </ol>
     </div>
   </section>
 </div>
@@ -488,12 +512,12 @@
 
     <div class="ig">
       <h3 class="ig-label">Getting to Rome</h3>
-      <p class="ig-text">Rome is served by Fiumicino and Ciampino airports, and Roma Termini is the main railway station, with high-speed trains to most Italian cities. Directions to the venue will be posted here once the room is confirmed.</p>
+      <p class="ig-text">Rome is served by Fiumicino and Ciampino airports, and Roma Termini is the main railway station, with high-speed trains to most Italian cities. The venue is in Via Eudossiana 18, next to the church of San Pietro in Vincoli and close to the Cavour and Colosseo stops of metro line B.</p>
     </div>
 
     <div class="ig">
       <h3 class="ig-label">Accommodation</h3>
-      <p class="ig-text">Participants arrange their own accommodation. Those who receive a travel grant will get the details on what is covered together with the notification of selection.</p>
+      <p class="ig-text">Participants arrange their own accommodation. Travel and accommodation costs are not covered by the workshop.</p>
     </div>
 
     <div class="ig ig-last">
@@ -512,7 +536,7 @@
     </div>
 
     <div class="ww">
-      <div><div class="ww-k">Write to us</div><div class="ww-big"><a data-cfg-mail></a></div><p>For questions on the programme, applications and travel grants.</p></div>
+      <div><div class="ww-k">Write to us</div><div class="ww-big"><a data-cfg-mail></a></div><p>For questions on the programme, abstracts and registration.</p></div>
       <div class="ww-where"><div class="ww-k">Institutions</div><p class="ww-addr">INAF, Istituto di Astrofisica e Planetologia Spaziali (IAPS)<br>Sapienza University of Rome, Department of Mechanical and Aerospace Engineering</p></div>
     </div>
 
@@ -569,7 +593,7 @@
       <div class="ft-head">Take part</div>
       <ul>
         <li><a href="#apply">How to apply</a></li>
-        <li><a href="#apply">Travel grants</a></li>
+        <li><a href="#programme">Social activities</a></li>
         <li id="ft-poster" hidden><a href="#" target="_blank" rel="noopener">Download the poster</a></li>
       </ul>
     </div>
@@ -597,20 +621,20 @@
    SETTINGS. Edit only this block to update dates, links and contacts.
    ================================================================== */
 const CONFIG = {
-  dates:    "Dates to be announced",          // e.g. "15–17 April 2027"
+  dates:    "1–3 September 2027",
   city:     "Rome, Italy",
-  venue:    "Sapienza University of Rome and INAF-IAPS, Rome.<br>The exact venue will be announced here.",
+  venue:    "Saletta degli Affreschi, Faculty of Civil and Industrial Engineering<br>Sapienza University of Rome, Via Eudossiana 18, 00184 Rome",
   deadline: "To be announced",               // e.g. "15 January 2027"
   email:    "info@indepth2027.eu",
-  applyUrl: "",  // when applications open, paste: https://docs.google.com/forms/d/e/1FAIpQLScgWOt6jaBUKEfKAPOwTNqlepDdrp3u2D0QcEWY5_GTDSapyw/viewform
-                                          // link to the Google Form; leave "" while closed
+  interestUrl: "",                           // indication of interest form; "" = "Not yet open"
+  applyUrl: "",                              // abstract submission form; "" = "Not yet open"
   posterPdf:   "",                           // e.g. "assets/Poster_IN-DEPTH_2027.pdf"; leave "" to hide the poster section
   posterImage: "",                           // e.g. "assets/Poster_IN-DEPTH_2027.jpg" (optional preview)
   timeline: [                                 // key: true highlights the item
-    { d: "TBA", t: "Applications open" },
-    { d: "TBA", t: "Application deadline", key: true },
-    { d: "TBA", t: "Notification of selection and travel grants" },
-    { d: "TBA", t: "Workshop in Rome", key: true }
+    { d: "TBA", t: "Abstract submission opens" },
+    { d: "TBA", t: "Abstract deadline", key: true },
+    { d: "TBA", t: "Notification of selection and registration" },
+    { d: "1–3 Sept 2027", t: "Workshop in Rome", key: true }
   ]
 };
 
@@ -619,10 +643,21 @@ const CONFIG = {
    type: "session", "handson", "break", "social", "other"
    Example:
    { day: "Monday", date: "15 April 2027", items: [
-       { time: "09:30 – 11:00", type: "session", title: "Phase 1 lectures", detail: "Speaker to be announced" },
+       { time: "09:30 – 11:00", type: "session", title: "Module 1 lectures", detail: "Speaker to be announced" },
        { time: "11:00 – 11:30", type: "break",   title: "Coffee break" } ] },
    ================================================================== */
-const PROGRAMME = [];
+const PROGRAMME = [
+  { day: "Wednesday", date: "1 September 2027", items: [
+      { time: "Morning",   type: "session", title: "Short talks by the participants", detail: "4 to 5 minutes each" },
+      { time: "Afternoon", type: "handson", title: "Module 1", detail: "Observational constraints and planetary geodesy" },
+      { time: "Evening",   type: "social",  title: "Walk to the Colosseum and the Fori Imperiali", detail: "Voluntary" } ] },
+  { day: "Thursday", date: "2 September 2027", items: [
+      { time: "Morning",   type: "handson", title: "Module 2", detail: "Forward modelling" },
+      { time: "Afternoon", type: "handson", title: "Module 3", detail: "Inverse problem and Bayesian inference" },
+      { time: "Evening",   type: "social",  title: "Social dinner", detail: "Voluntary, paid for by each participant" } ] },
+  { day: "Friday", date: "3 September 2027", items: [
+      { time: "Morning",   type: "session", title: "Round table and closing" } ] }
+];
 
 /* ---------------- no need to edit below this line ---------------- */
 (function(){
@@ -652,14 +687,11 @@ const PROGRAMME = [];
     tl.appendChild(li);
   });
 
-  const btn = document.getElementById('apply-btn'), note = document.getElementById('apply-note');
-  if(CONFIG.applyUrl){
-    btn.href = CONFIG.applyUrl;
-    note.textContent = 'The form asks for your details, a short CV and a motivation statement.';
-  } else {
-    btn.setAttribute('aria-disabled','true'); btn.removeAttribute('href'); btn.textContent = 'Applications not yet open';
-    note.textContent = 'The form will be available here when the call opens. Write to us if you want to be notified.';
-  }
+  document.querySelectorAll('[data-form]').forEach(a=>{
+    const url = CONFIG[a.dataset.form];
+    if(url){ a.href = url; }
+    else { a.setAttribute('aria-disabled','true'); a.removeAttribute('href'); a.textContent = a.dataset.closed; }
+  });
 
   const grid = document.getElementById('programme-grid');
   if(!PROGRAMME.length){
