@@ -36,6 +36,10 @@ La pagina Info ha uno spazio pronto per la foto della sala. Carica l'immagine in
 
 Le foto del chiostro, del Colosseo e dei Fori Imperiali vengono da Wikimedia Commons con licenza Creative Commons. Autore e licenza sotto ogni foto sono obbligatori: non toglierli.
 
-## Esploratore di Io ed Europa
+## Esploratore degli interni
 
-I testi, i raggi e le fonti degli strati sono in `assets/interiors.js`, nel blocco `BODY` in alto. Per ogni strato `t` è il raggio esterno reale diviso per il raggio del corpo, `s` è quello mostrato di default (strati sottili ingranditi). Se cambi i valori reali, aggiorna anche la nota sotto l'esploratore in `index.html`.
+Corpi presenti: Mercurio, Venere, Marte, Io, Europa, Ganimede, Encelado e Titano. Testi, raggi e fonti sono in `assets/interiors.js`, nei blocchi `REF` (fonti) e `BODY` (corpi e strati, dal centro verso l'esterno, al massimo 6 per corpo). Per ogni strato `t` è il raggio esterno reale diviso per il raggio del corpo, `s` è quello mostrato di default con gli strati sottili ingranditi, `m` è il materiale. `note` spiega da dove vengono le proporzioni reali: se cambi un raggio, aggiorna anche quella.
+
+Dopo una modifica aumenta il numero in `interiors.js?v=3` alla fine di `index.html`, altrimenti i browser mostrano la versione vecchia. Le immagini `interior_*.webp` compaiono solo nei browser senza WebGL.
+
+Le mappe `map_*.jpg` vengono dai mosaici USGS. I colori sono aggiunti per Europa, Venere, Encelado e Titano e corretti per Mercurio e Marte; per Ganimede sono riempite le lacune vicino ai poli.
