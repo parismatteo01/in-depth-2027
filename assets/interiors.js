@@ -37,7 +37,6 @@
     iess14: ['Iess et al. 2014', 'https://doi.org/10.1126/science.1250551'],
     genova24:['Genova et al. 2024', 'https://doi.org/10.3847/PSJ/ad16df'],
     titan:  ['Petricca et al. 2025', 'https://doi.org/10.1038/s41586-025-09818-x'],
-    titan26:['Petricca et al. 2026, EPSC abstract', 'https://doi.org/10.5194/epsc2026-669'],
     iess12: ['Iess et al. 2012', 'https://doi.org/10.1126/science.1219631']
   };
   // Layers from the centre outwards. t = outer radius / body radius, real proportions; s = as shown by default.
@@ -111,7 +110,7 @@
       layers:[
         { name:'Solid inner core', t:613/3390, m:8, s:.19, colour:'#F2C48D',
           text:'A solid centre with a radius of 613 ± 67 km, reported in 2025. The result is recent and needs independent confirmation.',
-          how:'Seismology. The InSight lander recorded waves from marsquakes that crossed the centre of the planet.', refs:['bi'] },
+          how:'Seismology. The InSight lander recorded waves from marsquakes that crossed the core, and others reflected by the surface of the inner core.', refs:['bi'] },
         { name:'Liquid core', t:1675/3390, m:0, s:.46, colour:'#FF9A3C',
           text:'Liquid iron with lighter elements. With a molten silicate layer above it, the core has a radius of 1675 ± 30 km. Estimates without that layer gave about 1830 km.',
           how:'Seismology, together with the mean density, the moment of inertia and the tides of the planet.', refs:['khan','petricca22'] },
@@ -142,7 +141,7 @@
           how:'The aurora. Hubble saw the auroral ovals rock by about 2°, while the models without an ocean predict about 6°. A salty ocean reduces the effect of Jupiter’s changing magnetic field.', refs:['saur','vance'] },
         { name:'Ice shell', t:1, m:7, s:1, colour:'#CFE6F2',
           text:'Expected to be thinner than about 150 km. JUICE will orbit Ganymede and measure how much the surface rises and falls with the tides.',
-          how:'Models only, for now. A thin shell above an ocean deforms much more than a thick one, so the tides measured by JUICE will constrain it.', refs:['vanhoolst'] }
+          how:'Models, and indirectly magnetic data. An analysis of Galileo and Juno measurements, quoted by Petricca et al. 2025, suggests a thick shell of about 150 km. A thin shell deforms more than a thick one, so the tides measured by JUICE will help.', refs:['vanhoolst','titan'] }
       ]},
     enceladus: { map:'assets/map_enceladus.jpg', lon:0, start:1, lum:.95, bump:.5, warm:0, alt:'Cutaway of Enceladus',
       note:'Real proportions for Enceladus: radius 252 km, with central values from Park et al. 2024 (ice shell 30 km, ocean 23.5 km). Map: Cassini, colour added.',
@@ -158,17 +157,17 @@
           how:'Libration and gravity. A thinner shell swings more, so the size of the oscillation gives the average thickness.', refs:['park24','thomas'] }
       ]},
     titan: { map:'assets/map_titan.jpg', lon:215, start:1, lum:.9, bump:.35, warm:0, alt:'Cutaway of Titan',
-      note:'Real proportions for Titan: radius 2575 km, rocky core about 2000 km, ice shell 150 km, the lower limit given by Petricca et al. 2025. Map: Cassini near-infrared images, which see through the haze, colour added.',
+      note:'Real proportions for Titan: radius 2575 km, with the model of Petricca et al. 2025 (rocky core 2026 km, high-pressure ice 378 km, ice shell 170 km). Map: Cassini near-infrared images, which see through the haze, colour added.',
       layers:[
-        { name:'Rocky core', t:2000/2575, m:5, s:.66, colour:'#8B7365',
-          text:'A large core of about 2000 km in radius. Its density, about 2600 kg/m³, is low for rock.',
-          how:'Gravity measured by Cassini. It gives the moment of inertia and so the distribution of mass.', refs:['titan26'] },
-        { name:'High-pressure ice', t:2425/2575, m:12, s:.88, colour:'#6E9DBF',
-          text:'Is there an ocean here? The strong tides seen by Cassini were first read as a global ocean below the ice. In 2025 Petricca et al. found that Titan also loses a lot of tidal energy, and proposed a layer of ice close to melting, with pockets of water and no global ocean.',
-          how:'Tides. The Love number k₂ has a real part of about 0.6 and an imaginary part of 0.135 ± 0.035. The second number measures the energy lost, and an ocean would make it smaller.', refs:['titan','titan26','iess12'] },
+        { name:'Rocky core', t:2026/2575, m:5, s:.66, colour:'#8B7365',
+          text:'A large core with a radius of 2026 ± 147 km. Its density, about 2600 kg/m³, is low for rock and suggests hydrated minerals or organic matter.',
+          how:'Gravity measured by Cassini. It gives a moment of inertia factor of 0.343, a sign that rock and ice are only partly separated.', refs:['titan'] },
+        { name:'High-pressure ice', t:2405/2575, m:12, s:.88, colour:'#6E9DBF',
+          text:'Is there an ocean here? The strong tides seen by Cassini were first read as a global ocean below the ice. In 2025 Petricca et al. found that Titan also loses a lot of tidal energy, and proposed 378 ± 150 km of ice close to melting, with pockets of water and no global ocean.',
+          how:'Tides. The Love number k₂ has a real part of about 0.6 and an imaginary part of 0.135 ± 0.035. The second number measures the energy lost, and an ocean would make it smaller.', refs:['titan','iess12'] },
         { name:'Ice shell', t:1, m:7, s:1, colour:'#CFE6F2',
-          text:'Ordinary water ice, more than 150 km thick in the model of Petricca et al. Above it are lakes of methane and a dense atmosphere.',
-          how:'Tides and gravity. The Dragonfly mission will land on Titan and could test the model.', refs:['titan','titan26'] }
+          text:'Ordinary water ice, 170 ± 17 km thick in the model of Petricca et al. Above it are lakes of methane and a dense atmosphere.',
+          how:'Tides and gravity. The Dragonfly mission will land on Titan and could test the model.', refs:['titan'] }
       ]}
   };
   const MAX = 6;
